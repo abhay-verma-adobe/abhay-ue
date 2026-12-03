@@ -1,19 +1,17 @@
-export default function decorate(block) {
-  const rows = [...block.children];
+const primaryLink = rows[4].querySelector('a');
+const primaryText = rows[4].querySelectorAll('p')[1];
 
-  rows[0]?.classList.add('hero-image');
-  rows[1]?.classList.add('hero-eyebrow');
-  rows[2]?.classList.add('hero-description');
-  rows[3]?.classList.add('hero-heading');
-  rows[4]?.classList.add('hero-primary-cta');
-  rows[5]?.classList.add('hero-secondary-cta');
+if (primaryLink && primaryText) {
+  primaryLink.textContent = primaryText.textContent;
+  rows[4].innerHTML = '';
+  rows[4].append(primaryLink);
+}
 
-  const content = document.createElement('div');
-  content.className = 'hero-content';
+const secondaryLink = rows[5].querySelector('a');
+const secondaryText = rows[5].querySelectorAll('p')[1];
 
-  for (let i = 1; i < rows.length; i += 1) {
-    content.append(rows[i]);
-  }
-
-  block.append(content);
+if (secondaryLink && secondaryText) {
+  secondaryLink.textContent = secondaryText.textContent;
+  rows[5].innerHTML = '';
+  rows[5].append(secondaryLink);
 }
