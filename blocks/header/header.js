@@ -124,6 +124,58 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
+  // authored as a single section with a columns block: [brand | links + cta]
+  const columnsRow = nav.querySelector('.columns > div');
+  if (columnsRow && nav.children.length === 1) {
+    const [brandCol, linksCol] = columnsRow.children;
+    const brand = document.createElement('div');
+    const sections = document.createElement('div');
+    const tools = document.createElement('div');
+    const brandWrapper = document.createElement('div');
+    brandWrapper.className = 'default-content-wrapper';
+    brandWrapper.append(...(brandCol ? brandCol.children : []));
+    brand.append(brandWrapper);
+
+    const sectionsWrapper = document.createElement('div');
+    sectionsWrapper.className = 'default-content-wrapper';
+    const list = document.createElement('ul');
+    const linksPara = linksCol?.querySelector('p:not(:has(a, .icon))');
+    const items = linksPara ? linksPara.textContent.split(/\s{2,}|\u00a0+/).map((s) => s.trim()).filter(Boolean) : [];
+    items.forEach((label) => {
+      const li = document.createElement('li');
+      li.textContent = label;
+      list.append(li);
+    });
+    sectionsWrapper.append(list);
+    sections.append(sectionsWrapper);
+
+    const toolsWrapper = document.createElement('div');
+    toolsWrapper.className = 'default-content-wrapper';
+    const searchPara = linksCol?.querySelector('p:has(.icon-search)');
+    if (searchPara) {
+      const form = document.createElement('form');
+      form.className = 'nav-search';
+      form.setAttribute('role', 'search');
+      form.action = '/search';
+      form.innerHTML = '<input type="search" name="q" placeholder="Search" aria-label="Search"><button type="button" class="nav-search-toggle" aria-label="Toggle search" aria-expanded="false"></button>';
+      const toggle = form.querySelector('button');
+      toggle.append(...searchPara.childNodes);
+      toggle.addEventListener('click', () => {
+        const open = form.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+        if (open) form.querySelector('input').focus();
+        else if (form.querySelector('input').value) form.requestSubmit();
+      });
+      toolsWrapper.append(form);
+    }
+    const cta = linksCol?.querySelector('p:has(a)');
+    if (cta) toolsWrapper.append(cta);
+    tools.append(toolsWrapper);
+
+    nav.textContent = '';
+    nav.append(brand, sections, tools);
+  }
+
   const classes = ['brand', 'sections', 'tools'];
   classes.forEach((c, i) => {
     const section = nav.children[i];

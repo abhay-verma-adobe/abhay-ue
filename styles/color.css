@@ -1,0 +1,33 @@
+:root {
+  /* Nordic Explorer palette */
+  --color-primary: #005293;
+  --color-primary-light: #2b6cb0;
+  --color-primary-dark: #003f73;
+  --color-accent: #fecb00;
+  --color-accent-dark: #e6b800;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6c757d;
+  --color-background: #f8f9fa;
+  --color-border: #e9ecef;
+  --color-white: #fff;
+  --color-forest: #1f4d3f;
+  --color-lake: #4f86c6;
+  --color-sunset: #ff8a3d;
+  --color-ice: #e6f2f0;
+  --color-stone: #d9c9b8;
+
+  /* semantic theme tokens used across the site */
+  --theme-evergreen: var(--color-primary-dark);
+  --theme-hunter: var(--color-primary);
+  --theme-forest: var(--color-primary-light);
+  --theme-olive: var(--color-accent-dark);
+  --theme-khaki: var(--color-stone);
+  --theme-surface: var(--color-white);
+  --theme-surface-muted: var(--color-background);
+  --theme-accent: var(--color-accent);
+  --theme-accent-strong: var(--color-primary);
+  --theme-text: var(--color-text-primary);
+  --theme-text-muted: var(--color-text-secondary);
+  --theme-border: var(--color-border);
+  --theme-shadow: rgb(0 63 115 / 12%);
+}

@@ -1,20 +1,122 @@
 footer {
-  background-color: var(--light-color);
+  border-top: 4px solid var(--color-accent);
+  background-color: var(--color-primary-dark);
+  color: rgb(255 255 255 / 85%);
   font-size: var(--body-font-size-xs);
+}
+
+footer .footer a:any-link {
+  color: var(--color-accent);
+}
+
+footer .footer a:hover {
+  color: var(--color-white);
+}
+
+footer .footer :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-white);
 }
 
 footer .footer > div {
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 48px 24px 24px;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer .columns > div {
+  align-items: flex-start;
+  gap: 48px;
+}
+
+footer .footer .columns img {
+  display: block;
+  width: auto;
+  max-width: 320px;
+  max-height: none;
+  margin-bottom: 20px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+
+footer .footer .columns picture {
+  background: transparent;
+}
+
+footer .footer .columns p {
+  line-height: 1.8;
+}
+
+footer .footer .columns > div > div:last-child {
+  column-gap: 64px;
+}
+
+footer .footer .columns h3 {
+  margin: 0 0 16px;
+  color: var(--color-accent);
+  font-size: var(--body-font-size-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+footer .footer .columns p + h3 {
+  margin-top: 32px;
+}
+
+footer .footer .columns p:not(:has(img)) {
+  margin-bottom: 10px;
+}
+
+footer .footer .columns p:not(:has(img)):hover {
+  color: var(--color-accent);
+}
+
+footer .footer > div + div {
+  margin-top: 32px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  padding-top: 24px;
+  font-size: var(--body-font-size-xs);
+  text-align: center;
+}
+
+@media (width >= 600px) {
+  footer .footer .columns > div > div:last-child {
+    column-count: 3;
+  }
+
+  footer .footer .columns p + h3 {
+    margin-top: 0;
+    break-before: column;
+  }
+}
+
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 56px 32px 24px;
+  }
+
+  footer .footer .columns > div > div:first-child {
+    flex: 0 0 38%;
+  }
+}
+
+@media (width < 600px) {
+  footer .footer .columns img {
+    max-width: 240px;
+  }
+
+  footer .footer .columns > div {
+    gap: 32px;
+  }
+
+  footer .footer .columns > div > div:last-child {
+    column-count: 1;
   }
 }
