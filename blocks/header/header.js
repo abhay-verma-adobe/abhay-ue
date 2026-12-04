@@ -139,13 +139,31 @@ export default async function decorate(block) {
     const sectionsWrapper = document.createElement('div');
     sectionsWrapper.className = 'default-content-wrapper';
     const list = document.createElement('ul');
-    const linksPara = linksCol?.querySelector('p:not(:has(a, .icon))');
-    const items = linksPara ? linksPara.textContent.split(/\s{2,}|\u00a0+/).map((s) => s.trim()).filter(Boolean) : [];
-    items.forEach((label) => {
-      const li = document.createElement('li');
-      li.textContent = label;
-      list.append(li);
-    });
+    const ctaPara = [...(linksCol?.querySelectorAll('p') || [])]
+      .find((p) => p.matches('.button-container') || p.querySelector('a[href]:not([href^="#"])'));
+    const linksList = linksCol?.querySelector('ul');
+    const linksPara = [...(linksCol?.querySelectorAll('p') || [])]
+      .find((p) => p !== ctaPara && !p.querySelector('.icon') && p.textContent.trim());
+    if (linksList?.querySelector('a')) {
+      linksList.querySelectorAll('li > a').forEach((a) => {
+        const li = document.createElement('li');
+        li.append(a);
+        list.append(li);
+      });
+    } else if (linksPara?.querySelector('a')) {
+      linksPara.querySelectorAll('a').forEach((a) => {
+        const li = document.createElement('li');
+        li.append(a);
+        list.append(li);
+      });
+    } else if (linksPara) {
+      linksPara.textContent.split(/\s{2,}|\u00a0+/).map((s) => s.trim()).filter(Boolean)
+        .forEach((label) => {
+          const li = document.createElement('li');
+          li.textContent = label;
+          list.append(li);
+        });
+    }
     sectionsWrapper.append(list);
     sections.append(sectionsWrapper);
 
@@ -168,7 +186,7 @@ export default async function decorate(block) {
       });
       toolsWrapper.append(form);
     }
-    const cta = linksCol?.querySelector('p:has(a)');
+    const cta = ctaPara;
     if (cta) toolsWrapper.append(cta);
     tools.append(toolsWrapper);
 
