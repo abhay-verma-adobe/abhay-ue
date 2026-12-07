@@ -146,34 +146,34 @@
     "fields": [
       {
         "component": "text",
-        "valueType": "string",
         "name": "regionHeading",
-        "label": "Region Heading"
+        "label": "Region Heading",
+        "valueType": "string"
       },
       {
         "component": "reference",
-        "valueType": "string",
         "name": "image",
         "label": "Image",
+        "valueType": "string",
         "multi": false
       },
       {
         "component": "text",
-        "valueType": "string",
         "name": "eyebrow",
-        "label": "Eyebrow"
+        "label": "Eyebrow",
+        "valueType": "string"
       },
       {
         "component": "text",
-        "valueType": "string",
         "name": "title",
-        "label": "Title"
+        "label": "Title",
+        "valueType": "string"
       },
       {
         "component": "textarea",
-        "valueType": "string",
         "name": "description",
-        "label": "Description"
+        "label": "Description",
+        "valueType": "string"
       },
       {
         "component": "aem-content",

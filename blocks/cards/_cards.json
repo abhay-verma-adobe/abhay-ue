@@ -36,18 +36,40 @@
       "id": "card",
       "fields": [
         {
+          "component": "text",
+          "name": "regionHeading",
+          "label": "Region Heading",
+          "valueType": "string"
+        },
+        {
           "component": "reference",
-          "valueType": "string",
           "name": "image",
           "label": "Image",
+          "valueType": "string",
           "multi": false
         },
         {
-          "component": "richtext",
-          "name": "text",
-          "value": "",
-          "label": "Text",
+          "component": "text",
+          "name": "eyebrow",
+          "label": "Eyebrow",
           "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Title",
+          "valueType": "string"
+        },
+        {
+          "component": "textarea",
+          "name": "description",
+          "label": "Description",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Link"
         }
       ]
     }
