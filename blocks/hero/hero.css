@@ -1,6 +1,7 @@
 .hero {
   position: relative;
   min-height: 50vh;
+  padding: 3rem 0;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -35,18 +36,29 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(
-    90deg,
-    rgb(0 63 115 / 80%) 0%,
-    rgb(0 63 115 / 55%) 45%,
-    rgb(0 63 115 / 20%) 100%
+    180deg,
+    rgb(0 63 115 / 70%) 0%,
+    rgb(0 63 115 / 60%) 100%
   );
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 100%;
   padding: 0 1.5rem;
+}
+
+.hero.align-center .hero-content {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-heading,
+.hero-description {
+  overflow-wrap: break-word;
 }
 
 .hero-eyebrow {
@@ -119,9 +131,32 @@
   color: var(--theme-surface);
 }
 
+@media (width <= 360px) {
+  .hero-heading {
+    font-size: 1.75rem;
+  }
+}
+
+/* short landscape phones: don't force a tall hero */
+@media (orientation: landscape) and (height <= 500px) {
+  .hero {
+    min-height: 0;
+    padding: 2rem 0;
+  }
+}
+
 @media (width >= 600px) {
   .hero {
     min-height: 54vh;
+  }
+
+  .hero::before {
+    background: linear-gradient(
+      90deg,
+      rgb(0 63 115 / 80%) 0%,
+      rgb(0 63 115 / 55%) 45%,
+      rgb(0 63 115 / 20%) 100%
+    );
   }
 
   .hero-content {
@@ -149,6 +184,7 @@
 @media (width >= 900px) {
   .hero {
     min-height: 58vh;
+    padding: 4rem 0;
   }
 
   .hero-eyebrow {
@@ -183,6 +219,29 @@
   }
 
   .hero-content {
+    max-width: 840px;
     padding: 0 clamp(1.5rem, 5vw, 6rem);
+  }
+
+  .hero-heading {
+    font-size: 4rem;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+  }
+}
+
+@media (width >= 1600px) {
+  .hero {
+    min-height: 66vh;
+  }
+
+  .hero-content {
+    max-width: 1000px;
+  }
+
+  .hero-heading {
+    font-size: 4.5rem;
   }
 }

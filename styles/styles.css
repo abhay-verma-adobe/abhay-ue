@@ -32,17 +32,17 @@
   --heading-font-family: montserrat, roboto-condensed, roboto-condensed-fallback, sans-serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 15px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 30px;
+  --heading-font-size-l: 26px;
+  --heading-font-size-m: 22px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 18px;
 
   /* nav height */
   --nav-height: 64px;
@@ -61,25 +61,33 @@
   src: local('Arial');
 }
 
+@media (width >= 600px) {
+  :root {
+    --body-font-size-xs: 14px;
+    --heading-font-size-xxl: 42px;
+    --heading-font-size-xl: 34px;
+    --heading-font-size-l: 28px;
+  }
+}
+
 @media (width >= 900px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
     --heading-font-size-xxl: 45px;
     --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --heading-font-size-xxl: 52px;
+    --heading-font-size-xl: 40px;
+    --heading-font-size-l: 30px;
   }
 }
 
 body {
   display: none;
+  overflow-x: clip;
   margin: 0;
   background-color: var(--background-color);
   color: var(--text-color);
@@ -185,6 +193,7 @@ a:hover {
 }
 
 html {
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 
@@ -311,6 +320,16 @@ main img {
   height: auto;
 }
 
+main :is(video, iframe) {
+  max-width: 100%;
+}
+
+main table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .icon {
   display: inline-block;
   height: 24px;
@@ -324,13 +343,19 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 32px 0;
 }
 
 main > .section > div {
   max-width: 1200px;
   margin: auto;
-  padding: 0 24px;
+  padding: 0 16px;
+}
+
+@media (width >= 600px) {
+  main > .section > div {
+    padding: 0 24px;
+  }
 }
 
 main > .section:first-of-type {
@@ -338,8 +363,18 @@ main > .section:first-of-type {
 }
 
 @media (width >= 900px) {
+  main > .section {
+    margin: 40px 0;
+  }
+
   main > .section > div {
     padding: 0 32px;
+  }
+}
+
+@media (width >= 1600px) {
+  main > .section > div {
+    max-width: 1400px;
   }
 }
 
@@ -348,7 +383,14 @@ main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
-  padding: 40px 0;
+  padding: 32px 0;
+}
+
+@media (width >= 900px) {
+  main .section.light,
+  main .section.highlight {
+    padding: 40px 0;
+  }
 }
 
 /* stylelint-disable no-descending-specificity, declaration-block-no-redundant-longhand-properties */
@@ -690,7 +732,7 @@ main > .section:has(> div > h3[id="travel-experts--local-insights"]) > div > p:n
 /* stylelint-disable no-descending-specificity */
 main > .section:has([id^="plan-your-swedish-journey"]) {
   margin: 0;
-  padding: 4rem 0 4.5rem;
+  padding: 2.5rem 0 3rem;
   background: linear-gradient(180deg, var(--color-ice) 0%, var(--color-background) 100%);
   border-top: 4px solid var(--color-accent);
 }
@@ -713,7 +755,23 @@ main > .section:has([id^="plan-your-swedish-journey"]) .button-container {
 }
 
 main > .section:has([id^="plan-your-swedish-journey"]) .cards > ul {
-  gap: 28px;
+  gap: 16px;
+}
+
+@media (width >= 600px) {
+  main > .section:has([id^="plan-your-swedish-journey"]) .cards > ul {
+    gap: 20px;
+  }
+}
+
+@media (width >= 900px) {
+  main > .section:has([id^="plan-your-swedish-journey"]) {
+    padding: 4rem 0 4.5rem;
+  }
+
+  main > .section:has([id^="plan-your-swedish-journey"]) .cards > ul {
+    gap: 28px;
+  }
 }
 
 main > .section:has([id^="plan-your-swedish-journey"]) .cards > ul > li {

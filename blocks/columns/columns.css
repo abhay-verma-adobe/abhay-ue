@@ -4,6 +4,10 @@
   gap: 16px;
 }
 
+.columns {
+  overflow-wrap: break-word;
+}
+
 .columns img {
   width: 100%;
   border-radius: 12px;
@@ -51,5 +55,15 @@
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+}
+
+@media (width >= 1200px) {
+  .columns > div {
+    gap: 40px;
+  }
+
+  .highlight .columns > div {
+    padding: 1.75rem;
   }
 }

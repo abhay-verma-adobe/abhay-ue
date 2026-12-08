@@ -73,13 +73,14 @@ header nav .nav-sections a:hover {
 /* hamburger */
 header nav .nav-hamburger {
   grid-area: hamburger;
-  height: 22px;
+  height: 44px;
   display: flex;
   align-items: center;
 }
 
 header nav .nav-hamburger button {
-  height: 22px;
+  height: 44px;
+  min-width: 44px;
   margin: 0;
   border: 0;
   border-radius: 0;
@@ -388,6 +389,49 @@ header nav .nav-tools a.button:any-link {
   }
 }
 
+
+/* very small phones */
+@media (width <= 400px) {
+  header nav {
+    gap: 0 8px;
+    padding: 0 12px;
+  }
+
+  header nav .nav-brand img {
+    width: 100px;
+    min-width: 90px;
+  }
+
+  header nav .nav-search.open {
+    padding: 8px 12px;
+  }
+}
+
+/* small laptops / landscape tablets: tighten so the nav never overflows */
+@media (900px <= width < 1200px) {
+  header nav {
+    gap: 0 16px;
+    padding: 0 20px;
+  }
+
+  header nav .nav-brand img {
+    width: 120px;
+  }
+
+  header nav .nav-sections ul {
+    gap: 16px;
+  }
+
+  header nav .nav-search input {
+    width: 120px;
+  }
+}
+
+@media (width >= 1600px) {
+  header nav {
+    max-width: 1400px;
+  }
+}
 
 /* search */
 @media (width >= 900px) {

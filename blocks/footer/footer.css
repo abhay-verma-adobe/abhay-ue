@@ -271,3 +271,9 @@ footer .footer > div:nth-child(2) .columns > div > div:last-child :is(p, li):has
     grid-template-columns: 1fr;
   }
 }
+
+@media (width >= 1600px) {
+  footer .footer > div {
+    max-width: 1400px;
+  }
+}
