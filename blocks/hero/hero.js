@@ -24,22 +24,35 @@ function decorateCta(row, variant) {
 export default function decorate(block) {
   const rows = [...block.children];
 
-  rows[0]?.classList.add('hero-image');
-  rows[1]?.classList.add('hero-eyebrow');
-  rows[2]?.classList.add('hero-description');
-  rows[3]?.classList.add('hero-heading');
-  rows[4]?.classList.add('hero-primary-cta');
-  rows[5]?.classList.add('hero-secondary-cta');
+  const imageRow = rows[0];
+  const eyebrowRow = rows[1];
+  const headingRow = rows[2];
+  const descriptionRow = rows[3];
+  const primaryCtaRow = rows[4];
+  const secondaryCtaRow = rows[5];
 
-  decorateCta(rows[4], 'accent');
-  decorateCta(rows[5], 'secondary');
+  imageRow?.classList.add('hero-image');
+  eyebrowRow?.classList.add('hero-eyebrow');
+  headingRow?.classList.add('hero-heading');
+  descriptionRow?.classList.add('hero-description');
+  primaryCtaRow?.classList.add('hero-primary-cta');
+  secondaryCtaRow?.classList.add('hero-secondary-cta');
+
+  decorateCta(primaryCtaRow, 'accent');
+  decorateCta(secondaryCtaRow, 'secondary');
 
   const content = document.createElement('div');
   content.className = 'hero-content';
 
-  for (let i = 1; i < rows.length; i += 1) {
-    content.append(rows[i]);
-  }
+  [
+    eyebrowRow,
+    headingRow,
+    descriptionRow,
+    primaryCtaRow,
+    secondaryCtaRow,
+  ]
+    .filter(Boolean)
+    .forEach((row) => content.append(row));
 
   block.append(content);
 }
