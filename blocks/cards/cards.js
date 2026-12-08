@@ -59,7 +59,7 @@ export default function decorate(block) {
       img.src,
       img.alt,
       false,
-      [{ width: '750' }],
+      [{ media: '(min-width: 900px)', width: '640' }, { width: '420' }],
     );
 
     moveInstrumentation(img, optimizedPicture.querySelector('img'));
