@@ -57,7 +57,7 @@
     order: unset;
   }
 
-  .columns.image-right > div {
+  .columns.image-left > div {
     flex-direction: row-reverse;
   }
 }

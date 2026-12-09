@@ -210,8 +210,8 @@
             "value": ""
           },
           {
-            "name": "Image Right",
-            "value": "image-right"
+            "name": "Image Left",
+            "value": "image-left"
           }
         ]
       }
