@@ -13,13 +13,7 @@
             }
           }
         }
-      },
-      "styles": [
-        {
-          "title": "Image Left",
-          "id": "image-left"
-        }
-      ]
+      }
     }
   ],
   "models": [
@@ -39,6 +33,17 @@
           "name": "rows",
           "value": "",
           "label": "Rows"
+        },
+        {
+          "component": "multiselect",
+          "name": "style",
+          "label": "Style",
+          "options": [
+            {
+              "name": "Image Left",
+              "value": "image-left"
+            }
+          ]
         }
       ]
     }

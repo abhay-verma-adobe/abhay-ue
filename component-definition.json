@@ -125,13 +125,7 @@
                 }
               }
             }
-          },
-          "styles": [
-            {
-              "title": "Image Left",
-              "id": "image-left"
-            }
-          ]
+          }
         },
         {
           "title": "Fragment",
