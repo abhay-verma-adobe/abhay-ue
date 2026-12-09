@@ -50,6 +50,12 @@
         },
         {
           "component": "text",
+          "name": "imageAlt",
+          "label": "Image Alt Text",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
           "name": "eyebrow",
           "label": "Eyebrow",
           "valueType": "string"
