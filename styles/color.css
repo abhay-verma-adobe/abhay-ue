@@ -22,6 +22,7 @@
   --section-forest-green: #e3eee6;
   --section-baltic-sand: #f4ebdc;
   --section-aurora-night: #0b2a4a;
+  --section-destination-orange: var(--destination-orange);
 
   /* semantic theme tokens used across the site */
   --theme-evergreen: var(--color-primary-dark);

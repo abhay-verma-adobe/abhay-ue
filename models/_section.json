@@ -53,6 +53,10 @@
             {
               "name": "Aurora Night",
               "value": "aurora-night"
+            },
+            {
+              "name": "Destination Orange",
+              "value": "destination-orange"
             }
           ]
         }
