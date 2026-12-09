@@ -136,6 +136,26 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "Nordic Sky",
+            "value": "nordic-sky"
+          },
+          {
+            "name": "Arctic Mist",
+            "value": "arctic-mist"
+          },
+          {
+            "name": "Forest Green",
+            "value": "forest-green"
+          },
+          {
+            "name": "Baltic Sand",
+            "value": "baltic-sand"
+          },
+          {
+            "name": "Aurora Night",
+            "value": "aurora-night"
           }
         ]
       }

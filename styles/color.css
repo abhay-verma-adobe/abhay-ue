@@ -16,6 +16,13 @@
   --color-ice: #e6f2f0;
   --color-stone: #d9c9b8;
 
+  /* section background variants */
+  --section-nordic-sky: #e1eefa;
+  --section-arctic-mist: #eef3f6;
+  --section-forest-green: #e3eee6;
+  --section-baltic-sand: #f4ebdc;
+  --section-aurora-night: #0b2a4a;
+
   /* semantic theme tokens used across the site */
   --theme-evergreen: var(--color-primary-dark);
   --theme-hunter: var(--color-primary);

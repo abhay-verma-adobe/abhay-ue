@@ -393,6 +393,74 @@ main .section.highlight {
   }
 }
 
+/* section background variants (set on the Section in Universal Editor) */
+main .section:is(.nordic-sky, .arctic-mist, .forest-green, .baltic-sand, .aurora-night) {
+  margin: 0;
+  padding: 32px 0;
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+main .section.nordic-sky {
+  --section-bg: var(--section-nordic-sky);
+  --section-text: var(--color-text-primary);
+}
+
+main .section.arctic-mist {
+  --section-bg: var(--section-arctic-mist);
+  --section-text: var(--color-text-primary);
+}
+
+main .section.forest-green {
+  --section-bg: var(--section-forest-green);
+  --section-text: var(--color-text-primary);
+}
+
+main .section.baltic-sand {
+  --section-bg: var(--section-baltic-sand);
+  --section-text: var(--color-text-primary);
+}
+
+main .section.aurora-night {
+  --section-bg: var(--section-aurora-night);
+  --section-text: var(--color-white);
+}
+
+main .section.forest-green :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-forest);
+}
+
+/* !important is needed to beat the id-based heading colors defined further below */
+main .section.aurora-night :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-white) !important;
+}
+
+main .section.aurora-night .default-content-wrapper :is(p, li) {
+  color: var(--color-white);
+}
+
+main .section.aurora-night .default-content-wrapper a:any-link:not(.button) {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+main .section.aurora-night .default-content-wrapper a.button.secondary:any-link {
+  border-color: var(--color-white);
+  background-color: transparent;
+  color: var(--color-white);
+}
+
+main .section.aurora-night .default-content-wrapper a.button.secondary:is(:hover, :focus-visible) {
+  background-color: var(--color-white);
+  color: var(--section-aurora-night);
+}
+
+@media (width >= 900px) {
+  main .section:is(.nordic-sky, .arctic-mist, .forest-green, .baltic-sand, .aurora-night) {
+    padding: 40px 0;
+  }
+}
+
 /* stylelint-disable no-descending-specificity, declaration-block-no-redundant-longhand-properties */
 
 /* destination page styling via heading ids */
