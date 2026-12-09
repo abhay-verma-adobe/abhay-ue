@@ -13,7 +13,13 @@
             }
           }
         }
-      }
+      },
+      "styles": [
+        {
+          "title": "Image Left",
+          "id": "image-left"
+        }
+      ]
     }
   ],
   "models": [
