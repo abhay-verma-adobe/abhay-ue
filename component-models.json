@@ -200,10 +200,15 @@
         "label": "Rows"
       },
       {
-        "component": "multiselect",
-        "name": "style",
+        "component": "select",
+        "name": "classes",
         "label": "Style",
+        "value": "",
         "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
           {
             "name": "Image Left",
             "value": "image-left"
